@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CIN &amp; LLPIN Decoder</title>
+  <meta name="claude:search"
+    content="A bulk decoder for Indian CINs and LLPINs. Paste numbers one per line to check their format and read listing status, state, year and company type.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <h1>Decode CINs and LLPINs</h1>
+    <p class="lede">Paste company or LLP identification numbers to check their format and see what each one says: state,
+      year, listing status and company type.</p>
+
+    <section class="card entry">
+      <label for="input">Your numbers <span>· one per line</span></label>
+      <textarea id="input" spellcheck="false" autocapitalize="characters" autocomplete="off"
+        placeholder="U72900KA2019PTC123456&#10;AAB-1234"></textarea>
+      <div class="actions">
+        <button class="primary" id="go">Decode</button>
+        <button id="upload">Upload CSV</button>
+        <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+        <button id="sample">Try an example</button>
+        <button id="clear">Clear</button>
+        <span class="count" id="count" aria-live="polite">0 entries</span>
+      </div>
+      <p class="filemsg" id="filemsg" role="status" hidden></p>
+      <p class="privacy">Runs entirely in your browser. Nothing you paste or open is sent anywhere or saved.</p>
+    </section>
+
+    <section class="card guide" id="guide">
+      <h2>How a CIN reads</h2>
+      <p>A company's CIN has 21 characters in six parts. This one is made up.</p>
+      <div class="anatomy">
+        <div class="seg c1"><b>U</b><small>Listing</small></div>
+        <div class="seg c2"><b>72900</b><small>Industry</small></div>
+        <div class="seg c3"><b>KA</b><small>State</small></div>
+        <div class="seg c4"><b>2019</b><small>Year</small></div>
+        <div class="seg c5"><b>PTC</b><small>Type</small></div>
+        <div class="seg c6"><b>123456</b><small>Reg. no.</small></div>
+      </div>
+      <h2>And an LLPIN</h2>
+      <p>An LLP's number is 3 letters, a hyphen and 4 digits. It does not carry a state or year.</p>
+      <div class="anatomy" style="margin:0">
+        <div class="seg c1"><b>AAB</b><small>Series</small></div>
+        <div class="seg c2"><b>-</b><small>&nbsp;</small></div>
+        <div class="seg c3"><b>1234</b><small>Number</small></div>
+      </div>
+    </section>
+
+    <section id="results" hidden aria-label="Results">
+      <div class="stats" id="stats" role="group" aria-label="Filter results"></div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search number, state, year or type" aria-label="Search results">
+        <div class="views" role="group" aria-label="View"><button id="vcards">Cards</button><button
+            id="vtable">Table</button></div>
+        <button id="copy">Copy table</button>
+        <button id="csv">Download CSV</button>
+      </div>
+      <div id="list"></div>
+      <div class="more"><button id="more" hidden></button></div>
+    </section>
+
+    <details>
+      <summary>What “valid” means, and its limits</summary>
+      <p>Valid means the number follows the CIN or LLPIN format and uses recognised codes. It does not prove that the
+        company or LLP exists or is active. Confirm that on the <a href="https://www.mca.gov.in" target="_blank"
+          rel="noopener" style="color:var(--accent)">MCA website</a>.</p>
+      <p>State and type shown are those encoded in the number. The industry code is checked for being five digits only.
+        Code lists are compiled from published references, not an official MCA table.</p>
+    </details>
+    <!-- <footer>Code lists last reviewed December 2026. Not affiliated with the Ministry of Corporate Affairs.</footer> -->
+  </main>
+  <script src="script.js"></script>
+  <script src="s2.js"></script>
+</body>
+
+</html>
